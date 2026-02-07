@@ -38,4 +38,14 @@ public class TaskController {
     public List<Task> getTasksByStatus(@PathVariable String status) {
         return taskService.getTasksByStatus(status);
     }
+    @GetMapping("/sorted/priority")
+    public List<Task> getTasksSortedByPriority() {
+        return taskService.getTasksSortedByPriority();
+    }
+
+    @GetMapping("/sorted/dueDate")
+    public List<Task> getTasksSortedByDueDate() {
+        return taskService.getTasksSortedByDueDate();
+    }
+
 }

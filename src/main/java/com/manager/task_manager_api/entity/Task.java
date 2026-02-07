@@ -16,4 +16,6 @@ public class Task {
     private String description;
     private String Status;
     private String DueDate;
+    private String priority;
+
 }

@@ -2,6 +2,7 @@ package com.manager.task_manager_api.service;
 
 import com.manager.task_manager_api.entity.Task;
 import com.manager.task_manager_api.repository.TaskRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -37,4 +38,12 @@ public List<Task> getAllTasks() {
     public List<Task> getTasksByStatus(String status) {
         return taskRepository.findByStatus(status);
     }
+    public List<Task> getTasksSortedByPriority() {
+        return taskRepository.findAll(Sort.by(Sort.Direction.ASC, "priority"));
+    }
+
+    public List<Task> getTasksSortedByDueDate() {
+        return taskRepository.findAll(Sort.by(Sort.Direction.ASC, "dueDate"));
+    }
+
 }
