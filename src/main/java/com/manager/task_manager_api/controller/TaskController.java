@@ -1,6 +1,8 @@
 package com.manager.task_manager_api.controller;
 
 
+import com.manager.task_manager_api.dto.TaskRequest;
+import com.manager.task_manager_api.dto.TaskResponse;
 import com.manager.task_manager_api.entity.Task;
 import com.manager.task_manager_api.service.TaskService;
 import org.springframework.web.bind.annotation.*;
@@ -57,5 +59,9 @@ public class TaskController {
     @GetMapping("/search")
     public List<Task> searchTasks(@RequestParam String title) {
         return taskService.searchTasks(title);
+    }
+    @PostMapping
+    public TaskResponse createTask(@RequestBody TaskRequest request) {
+        return taskService.createTask(request);
     }
 }
