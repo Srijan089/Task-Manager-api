@@ -6,6 +6,8 @@ import com.manager.task_manager_api.service.TaskService;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @RestController
 @RequestMapping("/tasks")
@@ -47,6 +49,9 @@ public class TaskController {
     public List<Task> getTasksSortedByDueDate() {
         return taskService.getTasksSortedByDueDate();
     }
-
+    @GetMapping("/paged")
+    public Page<Task> getTasks(Pageable pageable) {
+        return taskService.getTasks(pageable);
+    }
 
 }
