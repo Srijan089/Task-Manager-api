@@ -34,4 +34,7 @@ public List<Task> getAllTasks() {
         taskRepository.deleteById(id);
     }
 
+    public List<Task> getTasksByStatus(String status) {
+        return taskRepository.findByStatus(status);
+    }
 }
