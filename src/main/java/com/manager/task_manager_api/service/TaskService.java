@@ -4,6 +4,8 @@ import com.manager.task_manager_api.entity.Task;
 import com.manager.task_manager_api.repository.TaskRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -45,5 +47,7 @@ public List<Task> getAllTasks() {
     public List<Task> getTasksSortedByDueDate() {
         return taskRepository.findAll(Sort.by(Sort.Direction.ASC, "dueDate"));
     }
-
+    public Page<Task> getTasks(Pageable pageable) {
+        return taskRepository.findAll(pageable);
+    }
 }
