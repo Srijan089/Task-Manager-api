@@ -8,11 +8,14 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Service
 public class TaskService {
+
+    private static final Logger log = LoggerFactory.getLogger(TaskService.class);
 
     private final TaskRepository taskRepository;
 
@@ -22,6 +25,8 @@ public class TaskService {
 
     // DTO based create
     public TaskResponse createTask(TaskRequest request) {
+
+        log.info("Creating new task with title: {}", request.getTitle());
 
         Task task = new Task();
         task.setTitle(request.getTitle());
@@ -48,6 +53,9 @@ public class TaskService {
     }
 
     public Task updateTask(Long id, Task updatedTask) {
+
+        log.info("Updating task with id: {}", id);
+
         Task existing = taskRepository.findById(id).orElseThrow();
         existing.setTitle(updatedTask.getTitle());
         existing.setDescription(updatedTask.getDescription());
@@ -58,6 +66,7 @@ public class TaskService {
     }
 
     public void deleteTask(Long id) {
+        log.info("Deleting task with id: {}", id);
         taskRepository.deleteById(id);
     }
 
@@ -81,3 +90,4 @@ public class TaskService {
         return taskRepository.findByTitleContainingIgnoreCase(title);
     }
 }
+
