@@ -4,7 +4,7 @@ package com.manager.task_manager_api.controller;
 import com.manager.task_manager_api.entity.Task;
 import com.manager.task_manager_api.service.TaskService;
 import org.springframework.web.bind.annotation.*;
-
+import jakarta.validation.Valid;
 import java.util.List;
 
 @RestController
@@ -47,5 +47,6 @@ public class TaskController {
     public List<Task> getTasksSortedByDueDate() {
         return taskService.getTasksSortedByDueDate();
     }
+
 
 }
