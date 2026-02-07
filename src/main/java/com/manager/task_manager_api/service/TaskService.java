@@ -13,7 +13,7 @@ public TaskService(TaskRepository taskRepository) {
     this.taskRepository = taskRepository;
 }
 
-public Task cretaTask(Task task) {
+public Task createTask(Task task) {
     return taskRepository.save(task);
 }
 
