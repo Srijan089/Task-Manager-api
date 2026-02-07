@@ -15,14 +15,16 @@ import org.springframework.data.domain.Pageable;
 @RequestMapping("/tasks")
 public class TaskController {
 
-    @PostMapping
-    public TaskResponse createTask(@RequestBody TaskRequest request) {
-        return taskService.createTask(request);
-    }
+
 
     private TaskService taskService;
     public TaskController(TaskService taskService) {
         this.taskService = taskService;
+    }
+
+    @PostMapping
+    public TaskResponse createTask(@RequestBody TaskRequest request) {
+        return taskService.createTask(request);
     }
 
     @GetMapping
