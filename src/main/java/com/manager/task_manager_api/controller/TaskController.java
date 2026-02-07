@@ -54,4 +54,8 @@ public class TaskController {
         return taskService.getTasks(pageable);
     }
 
+    @GetMapping("/search")
+    public List<Task> searchTasks(@RequestParam String title) {
+        return taskService.searchTasks(title);
+    }
 }

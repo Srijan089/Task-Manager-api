@@ -50,4 +50,7 @@ public List<Task> getAllTasks() {
     public Page<Task> getTasks(Pageable pageable) {
         return taskRepository.findAll(pageable);
     }
+    public List<Task> searchTasks(String title) {
+        return taskRepository.findByTitleContainingIgnoreCase(title);
+    }
 }
