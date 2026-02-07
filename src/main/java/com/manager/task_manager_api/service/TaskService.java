@@ -21,5 +21,17 @@ public Task createTask(Task task) {
 public List<Task> getAllTasks() {
         return taskRepository.findAll();
     }
+    public Task updateTask(Long id, Task updatedTask) {
+        Task existing = taskRepository.findById(id).orElseThrow();
+        existing.setTitle(updatedTask.getTitle());
+        existing.setDescription(updatedTask.getDescription());
+        existing.setStatus(updatedTask.getStatus());
+        existing.setDueDate(updatedTask.getDueDate());
+        return taskRepository.save(existing);
+    }
+
+    public void deleteTask(Long id) {
+        taskRepository.deleteById(id);
+    }
 
 }
